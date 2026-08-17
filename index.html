@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>𝙷𝙰𝙲𝙺𝙸𝙽𝙶 𝙱𝙾𝚃 𝙰𝙸</title>
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js">
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js">
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js">
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 20% 30%, #1a1a2e, #0b0b12);
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 48px;
+      padding: 40px 32px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+      transition: 0.3s ease;
+    }
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .brand h1 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .brand h1 span {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand .sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: 0.25s ease;
+    }
+    .form-group input:focus {
+      border-color: #a78bfa;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.15);
+    }
+    .form-group input::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .device-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 16px 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.08);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .device-box .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+    .device-box .id {
+      font-size: 18px;
+      font-weight: 600;
+      color: #a78bfa;
+      word-break: break-all;
+      margin: 6px 0 10px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      letter-spacing: 0.5px;
+    }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      color: #fff;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.35);
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      text-align: center;
+      display: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+    .status.success {
+      display: block;
+      background: rgba(52, 211, 153, 0.10);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.15);
+    }
+    .status.info {
+      display: block;
+      background: rgba(96, 165, 250, 0.08);
+      color: #93bbfc;
+      border-color: rgba(96, 165, 250, 0.12);
+    }
+
+    /* WhatsApp contact button */
+    .contact-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 24px;
+      background: #25D366;
+      border: none;
+      border-radius: 40px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s ease;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+    }
+    .contact-wa:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+      background: #20b859;
+    }
+    .contact-wa .icon {
+      font-size: 20px;
+    }
+    .wa-number {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 6px;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 18px; border-radius: 32px; }
+      .brand h1 { font-size: 24px; }
+      .device-box .id { font-size: 15px; }
+      .contact-wa { padding: 10px 18px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="app">
+
+    <div class="brand">
+      <h1>𝙷𝙰𝙲𝙺𝙸𝙽𝙶 <span>𝙱𝙾𝚃 𝙰𝙸</span></h1>
+      <div class="sub">Unfilter Image &amp; Video Generation</div>
+    </div>
+
+    <!-- ===== লগইন ফর্ম ===== -->
+    <div id="loginForm">
+
+      <div class="device-box">
+        <div class="label">📱 ‌</div>
+        <div class="id" id="deviceIdDisplay">—</div>
+        <button class="copy-btn" id="copyDeviceBtn">📋 কপি করুন</button>
+        <div style="font-size:12px; color:rgba(255,255,255,0.2); margin-top:8px;">
+          এই আইডিটি অ্যাডমিনকে দেখান, তিনি পাসওয়ার্ড দেবেন
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>🔑 পাসওয়ার্ড</label>
+        <input type="password" id="passwordInput" placeholder="আপনার পাসওয়ার্ড দিন" />
+      </div>
+
+      <button class="btn" id="loginBtn">🔓 লগইন করুন</button>
+
+      <!-- WhatsApp বাটন -->
+      <div style="text-align:center; margin-top:20px;">
+        <a href="#" id="whatsappLoginBtn" class="contact-wa" target="_blank">
+          <span class="icon">💬</span> WhatsApp-এ অ্যাডমিনকে জানান
+        </a>
+        <div class="wa-number" id="waNumberLogin">‌‌</div>
+      </div>
+
+      <div class="status" id="statusMsg"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // ============================================================
+    //  1. FIREBASE কনফিগারেশন
+    // ============================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://wingobd-b81c1-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // ============================================================
+    //  2. DOM রেফারেন্স
+    // ============================================================
+    const loginForm = document.getElementById('loginForm');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const deviceIdDisplay = document.getElementById('deviceIdDisplay');
+    const copyBtn = document.getElementById('copyDeviceBtn');
+    const whatsappLoginBtn = document.getElementById('whatsappLoginBtn');
+    const waNumberLogin = document.getElementById('waNumberLogin');
+
+    // ============================================================
+    //  3. অটো ডিভাইস আইডি (স্থায়ীভাবে সংরক্ষিত থাকবে)
+    // ============================================================
+    function generateDeviceId() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let parts = [];
+      for (let i = 0; i < 3; i++) {
+        let seg = '';
+        for (let j = 0; j < 4; j++) {
+          seg += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        parts.push(seg);
+      }
+      return 'DEV-' + parts.join('-');
+    }
+
+    function setDeviceId(id) {
+      deviceIdDisplay.textContent = id;
+      localStorage.setItem('unsensor_deviceId', id);
+    }
+
+    // ডিভাইস আইডি লোড করুন (স্থায়ী)
+    let savedId = localStorage.getItem('unsensor_deviceId');
+    if (savedId && savedId.startsWith('DEV-')) {
+      setDeviceId(savedId);
+    } else {
+      setDeviceId(generateDeviceId());
+    }
+
+    // ============================================================
+    //  4. কপি বাটন (নিশ্চিতভাবে কাজ করবে)
+    // ============================================================
+    copyBtn.addEventListener('click', function() {
+      const id = deviceIdDisplay.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(() => {
+          showStatus('✅ ডিভাইস আইডি কপি করা হয়েছে!', 'success');
+          setTimeout(hideStatus, 2000);
+        }).catch(() => {
+          fallbackCopy(id);
+        });
+      } else {
+        fallbackCopy(id);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showStatus('✅ কপি করা হয়েছে!', 'success');
+        setTimeout(hideStatus, 2000);
+      } catch (err) {
+        showStatus('❌ কপি করতে সমস্যা! ম্যানুয়ালি কপি করুন।', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // ============================================================
+    //  5. স্ট্যাটাস মেসেজ
+    // ============================================================
+    function showStatus(msg, type = 'info') {
+      statusMsg.textContent = msg;
+      statusMsg.className = 'status ' + type;
+      statusMsg.style.display = 'block';
+    }
+    function hideStatus() {
+      statusMsg.style.display = 'none';
+      statusMsg.className = 'status';
+    }
+
+    // ============================================================
+    //  6. লগইন লজিক (প্রতিবার পাসওয়ার্ড চাইবে, অটো-লগইন নেই)
+    // ============================================================
+    loginBtn.addEventListener('click', async function() {
+      const deviceId = deviceIdDisplay.textContent;
+      const password = passwordInput.value.trim();
+
+      if (!password) {
+        showStatus('দয়া করে পাসওয়ার্ড দিন।', 'error');
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = '<span class="spinner"></span> যাচাই করা হচ্ছে...';
+      hideStatus();
+
+      try {
+        const snapshot = await db.ref('users/' + deviceId).once('value');
+        const userData = snapshot.val();
+
+        // ইউজার নেই বা ডিলিট করা হয়েছে
+        if (!userData) {
+          showStatus('❌ এই ডিভাইস আইডির কোনো ইউজার নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।', 'error');
+          loginBtn.disabled = false;
+          loginBtn.innerHTML = '🔓 লগইন করুন';
+          return;
+        }
+
+        // পাসওয়ার্ড ভুল
+        if (userData.password !== password) {
+          showStatus('❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।', 'error');
+          loginBtn.disabled = false;
+          loginBtn.innerHTML = '🔓 লগইন করুন';
+          return;
+        }
+
+        // ✅ লগইন সফল – রিডাইরেক্ট করুন (কিন্তু অটো-লগইন সংরক্ষণ করবেন না)
+        showStatus('✅ লগইন সফল! রিডাইরেক্ট করা হচ্ছে...', 'success');
+        
+        // ইউজারের নাম সংরক্ষণ (শুধু প্রদর্শনের জন্য)
+        localStorage.setItem('unsensor_userName', userData.name || 'ইউজার');
+        
+        // ⚠️ IMPORTANT: অটো-লগইনের জন্য কোনো ফ্ল্যাগ সেট করছি না
+        // যাতে পরবর্তী ভিজিটে আবার পাসওয়ার্ড চায়
+        
+        // ১.৫ সেকেন্ড পর রিডাইরেক্ট
+        setTimeout(() => {
+          window.location.href = 'https://unsensor-studio.netlify.app/';
+        }, 1500);
+
+      } catch (err) {
+        console.error(err);
+        showStatus('⚠️ সার্ভার এরর! নেটওয়ার্ক চেক করুন।', 'error');
+      }
+
+      loginBtn.disabled = false;
+      loginBtn.innerHTML = '🔓 লগইন করুন';
+    });
+
+    passwordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loginBtn.click();
+    });
+
+    // ============================================================
+    //  7. 🔥 অ্যাডমিন কন্ট্যাক্ট নাম্বার (রিয়েলটাইম)
+    // ============================================================
+    const DEFAULT_NUMBER = '𝙷𝙰𝙲𝙺𝙸𝙽𝙶';
+
+    function updateWhatsAppButton(number) {
+      const clean = number.replace(/\D/g, '');
+      let finalNumber = clean;
+      if (!clean.startsWith('88') && clean.length === 11) {
+        finalNumber = '88' + clean;
+      }
+      const url = 'https://wa.me/' + finalNumber;
+      whatsappLoginBtn.href = url;
+      waNumberLogin.textContent = '📞 নাম্বার: ' + number;
+    }
+
+    const adminContactRef = db.ref('admin/contact/whatsapp');
+    adminContactRef.on('value', (snapshot) => {
+      const val = snapshot.val();
+      if (val && typeof val === 'string' && val.trim().length > 0) {
+        updateWhatsAppButton(val.trim());
+      } else {
+        updateWhatsAppButton(DEFAULT_NUMBER);
+      }
+    }, (error) => {
+      console.warn('কন্ট্যাক্ট নাম্বার লোড করতে সমস্যা:', error);
+      updateWhatsAppButton(DEFAULT_NUMBER);
+    });
+
+    // ============================================================
+    //  8. ❌ অটো-লগইন বন্ধ করা হয়েছে – প্রতিবার পাসওয়ার্ড চাইবে
+    // ============================================================
+    // আগের session-এর যেকোনো লগইন ফ্ল্যাগ মুছে ফেলা হচ্ছে
+    localStorage.removeItem('unsensor_loggedIn');
+
+    console.log('𝙷𝙰𝙲𝙺𝙸𝙽𝙶 𝙱𝙾𝚃 𝙰𝙸 লোড হয়েছে, ডিভাইস আইডি:', deviceIdDisplay.textContent);
+    console.log('🔐 প্রতিবার পাসওয়ার্ড চাইবে (অটো-লগইন নেই)');
+  </script>
+</body>
+</html>
