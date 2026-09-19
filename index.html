@@ -1,493 +1,417 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝙷𝙰𝙲𝙺𝙸𝙽𝙶 𝙱𝙾𝚃 𝙰𝙸</title>
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js">
-  </script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js">
-  </script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js">
-  </script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="referrer" content="no-referrer" />
+<title>HACKING BOT</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
+<!-- 🔒 Favicon (inline SVG) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 20% 30%, #1a1a2e, #0b0b12);
-      padding: 20px;
-    }
+<style>
+  /* ================= BASE ================= */
+  *{
+    margin:0; padding:0; box-sizing:border-box;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+    -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  html,body{ height:100%; overflow:hidden; }
 
-    .card {
-      width: 100%;
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 48px;
-      padding: 40px 32px;
-      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
-      transition: 0.3s ease;
-    }
-    .card:hover {
-      border-color: rgba(255, 255, 255, 0.12);
-    }
+  body{
+    background:#04060c;
+    font-family:'Segoe UI', system-ui, -apple-system, 'Noto Sans Bengali', sans-serif;
+    color:#e6f9ff;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    position:relative;
+    cursor:default;
+  }
 
-    .brand {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    .brand h1 {
-      font-size: 30px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.5px;
-    }
-    .brand h1 span {
-      background: linear-gradient(135deg, #a78bfa, #7c3aed);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .brand .sub {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.35);
-      margin-top: 6px;
-      letter-spacing: 0.5px;
-    }
+  /* ================= BACKGROUND FX ================= */
+  .bg-grid{
+    position:fixed; inset:-50%;
+    background-image:
+      linear-gradient(rgba(0,255,163,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,163,.07) 1px, transparent 1px);
+    background-size:44px 44px;
+    transform:perspective(400px) rotateX(58deg);
+    animation:gridMove 8s linear infinite;
+    pointer-events:none; z-index:0;
+  }
+  @keyframes gridMove{ from{background-position:0 0;} to{background-position:0 44px;} }
 
-    .form-group {
-      margin-bottom: 20px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.6);
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
-    }
-    .form-group input {
-      width: 100%;
-      padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      color: #fff;
-      font-size: 15px;
-      outline: none;
-      transition: 0.25s ease;
-    }
-    .form-group input:focus {
-      border-color: #a78bfa;
-      background: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.15);
-    }
-    .form-group input::placeholder {
-      color: rgba(255, 255, 255, 0.2);
-    }
+  .glow-orb{
+    position:fixed; border-radius:50%; filter:blur(90px); opacity:.45;
+    pointer-events:none; z-index:0;
+  }
+  .orb1{ width:340px; height:340px; background:#00ffa3; top:-120px; left:-120px; animation:float1 7s ease-in-out infinite; }
+  .orb2{ width:300px; height:300px; background:#00a2ff; bottom:-110px; right:-110px; animation:float2 9s ease-in-out infinite; }
+  @keyframes float1{ 0%,100%{transform:translate(0,0);} 50%{transform:translate(50px,40px);} }
+  @keyframes float2{ 0%,100%{transform:translate(0,0);} 50%{transform:translate(-50px,-40px);} }
 
-    .device-box {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 16px;
-      padding: 16px 18px;
-      border: 1px dashed rgba(255, 255, 255, 0.08);
-      text-align: center;
-      margin-bottom: 22px;
-    }
-    .device-box .label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: rgba(255, 255, 255, 0.25);
-    }
-    .device-box .id {
-      font-size: 18px;
-      font-weight: 600;
-      color: #a78bfa;
-      word-break: break-all;
-      margin: 6px 0 10px;
-      font-family: 'SF Mono', 'Fira Code', monospace;
-      letter-spacing: 0.5px;
-    }
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: none;
-      color: rgba(255, 255, 255, 0.6);
-      padding: 6px 16px;
-      border-radius: 40px;
-      font-size: 12px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
+  /* ================= CARD ================= */
+  .wrap{
+    position:relative; z-index:5;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding:24px;
+    width:100%; max-width:520px;
+    animation:fadeUp .8s ease both;
+  }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(22px);} to{opacity:1; transform:translateY(0);} }
 
-    .btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 16px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.25s ease;
-      background: linear-gradient(135deg, #7c3aed, #a78bfa);
-      color: #fff;
-      letter-spacing: 0.5px;
-      margin-top: 4px;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.35);
-    }
-    .btn:active {
-      transform: scale(0.97);
-    }
+  /* ================= LOGO ================= */
+  .logo-box{
+    width:132px; height:132px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .logo-box svg{ width:100%; height:100%; }
+  @keyframes pulse{
+    0%,100%{ filter:drop-shadow(0 0 8px rgba(0,255,163,.55)); transform:scale(1); }
+    50%    { filter:drop-shadow(0 0 26px rgba(0,255,163,.95)); transform:scale(1.05); }
+  }
 
-    .status {
-      margin-top: 18px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      font-size: 14px;
-      text-align: center;
-      display: none;
-      background: rgba(255, 255, 255, 0.04);
-      color: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-    .status.error {
-      display: block;
-      background: rgba(239, 68, 68, 0.12);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.2);
-    }
-    .status.success {
-      display: block;
-      background: rgba(52, 211, 153, 0.10);
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.15);
-    }
-    .status.info {
-      display: block;
-      background: rgba(96, 165, 250, 0.08);
-      color: #93bbfc;
-      border-color: rgba(96, 165, 250, 0.12);
-    }
+  /* ================= TITLE ================= */
+  h1.title{
+    font-size:clamp(26px, 8vw, 42px);
+    font-weight:900;
+    letter-spacing:3px;
+    background:linear-gradient(90deg,#00ffa3,#00c2ff,#00ffa3);
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+    animation:shine 3s linear infinite;
+    text-shadow:0 0 30px rgba(0,255,163,.25);
+  }
+  @keyframes shine{ to{ background-position:200% center; } }
 
-    /* WhatsApp contact button */
-    .contact-wa {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 24px;
-      background: #25D366;
-      border: none;
-      border-radius: 40px;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.25s ease;
-      margin-top: 8px;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
-    }
-    .contact-wa:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
-      background: #20b859;
-    }
-    .contact-wa .icon {
-      font-size: 20px;
-    }
-    .wa-number {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.4);
-      margin-top: 6px;
-    }
+  .subtitle{
+    margin-top:10px;
+    font-size:13px;
+    letter-spacing:2.5px;
+    color:#7fa8b8;
+    text-transform:uppercase;
+    font-weight:600;
+  }
 
-    .spinner {
-      display: inline-block;
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.15);
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: middle;
-      margin-right: 10px;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+  /* ================= LOADER ================= */
+  .loader{
+    margin-top:30px;
+    width:210px; height:4px;
+    background:rgba(0,255,163,.12);
+    border-radius:99px;
+    overflow:hidden;
+    position:relative;
+  }
+  .loader::after{
+    content:'';
+    position:absolute; inset:0;
+    width:0%;
+    background:linear-gradient(90deg,#00ffa3,#00c2ff);
+    border-radius:99px;
+    box-shadow:0 0 14px #00ffa3;
+    animation:load 2s linear forwards;
+  }
+  @keyframes load{ from{width:0%;} to{width:100%;} }
 
-    @media (max-width: 480px) {
-      .card { padding: 28px 18px; border-radius: 32px; }
-      .brand h1 { font-size: 24px; }
-      .device-box .id { font-size: 15px; }
-      .contact-wa { padding: 10px 18px; font-size: 14px; }
-    }
-  </style>
+  .status{
+    margin-top:12px;
+    font-size:12px;
+    color:#5f8b9c;
+    letter-spacing:1.4px;
+    font-family:'Courier New', monospace;
+  }
+  .status .dot{ animation:blink 1s steps(2) infinite; }
+  @keyframes blink{ 50%{opacity:0;} }
+
+  /* ================= TELEGRAM BUTTON ================= */
+  .tg-btn{
+    margin-top:34px;
+    display:inline-flex; align-items:center; gap:10px;
+    padding:13px 26px;
+    border-radius:99px;
+    text-decoration:none;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.6px;
+    color:#04121a;
+    background:linear-gradient(135deg,#00ffa3,#00c2ff);
+    box-shadow:0 0 22px rgba(0,255,163,.45), 0 6px 20px rgba(0,0,0,.5);
+    transition:transform .22s ease, box-shadow .22s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .tg-btn:active{ transform:scale(.95); }
+  .tg-btn:hover{ transform:translateY(-3px); box-shadow:0 0 34px rgba(0,255,163,.75), 0 10px 24px rgba(0,0,0,.55); }
+  .tg-btn svg{ width:20px; height:20px; fill:#04121a; }
+
+  /* ================= FOOTER ================= */
+  .footer{
+    position:fixed;
+    bottom:16px; left:0; right:0;
+    text-align:center;
+    font-size:11px;
+    color:#3d5f6d;
+    letter-spacing:1px;
+    z-index:5;
+  }
+
+  /* ================= SECURITY OVERLAY ================= */
+  #lockScreen{
+    position:fixed; inset:0;
+    background:#04060c;
+    display:none;
+    align-items:center; justify-content:center;
+    flex-direction:column;
+    z-index:99999;
+    color:#ff4d6d;
+    font-weight:800;
+    letter-spacing:2px;
+    font-size:16px;
+    text-align:center;
+    padding:20px;
+  }
+  #lockScreen span{ font-size:46px; margin-bottom:14px; }
+</style>
 </head>
+
 <body>
 
-  <div class="card" id="app">
+  <!-- Background -->
+  <div class="bg-grid"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
 
-    <div class="brand">
-      <h1>𝙷𝙰𝙲𝙺𝙸𝙽𝙶 <span>𝙱𝙾𝚃 𝙰𝙸</span></h1>
-      <div class="sub">Unfilter Image &amp; Video Generation</div>
+  <!-- Main -->
+  <div class="wrap">
+
+    <!-- 🔷 LOGO -->
+    <div class="logo-box">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"  stop-color="#00ffa3"/>
+            <stop offset="100%" stop-color="#00c2ff"/>
+          </linearGradient>
+          <filter id="gl" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.2" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Outer hexagon -->
+        <polygon points="100,8 180,54 180,146 100,192 20,146 20,54"
+                 fill="none" stroke="url(#lg)" stroke-width="4.5"
+                 stroke-linejoin="round" filter="url(#gl)"/>
+
+        <!-- Inner hexagon fill -->
+        <polygon points="100,28 162,64 162,136 100,172 38,136 38,64"
+                 fill="rgba(0,255,163,0.06)"
+                 stroke="rgba(0,255,163,0.35)" stroke-width="1.6"
+                 stroke-linejoin="round"/>
+
+        <!-- Antenna -->
+        <line x1="100" y1="56" x2="100" y2="40" stroke="url(#lg)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="100" cy="34" r="6" fill="#00ffa3" filter="url(#gl)"/>
+
+        <!-- Eyes -->
+        <rect x="62" y="78" width="26" height="17" rx="5" fill="url(#lg)" filter="url(#gl)"/>
+        <rect x="112" y="78" width="26" height="17" rx="5" fill="url(#lg)" filter="url(#gl)"/>
+
+        <!-- Mouth (grid) -->
+        <line x1="76" y1="118" x2="124" y2="118" stroke="url(#lg)" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="88" y1="118" x2="88" y2="128" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="118" x2="100" y2="130" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="112" y1="118" x2="112" y2="128" stroke="url(#lg)" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Side circuits -->
+        <line x1="20" y1="100" x2="8"   y2="100" stroke="#00ffa3" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <line x1="180" y1="100" x2="192" y2="100" stroke="#00c2ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </svg>
     </div>
 
-    <!-- ===== লগইন ফর্ম ===== -->
-    <div id="loginForm">
+    <!-- 🏷️ TITLE -->
+    <h1 class="title">HACKING BOT</h1>
+    <p class="subtitle">Powered&nbsp;•&nbsp;HackingBotBd</p>
 
-      <div class="device-box">
-        <div class="label">📱 ‌</div>
-        <div class="id" id="deviceIdDisplay">—</div>
-        <button class="copy-btn" id="copyDeviceBtn">📋 কপি করুন</button>
-        <div style="font-size:12px; color:rgba(255,255,255,0.2); margin-top:8px;">
-          এই আইডিটি অ্যাডমিনকে দেখান, তিনি পাসওয়ার্ড দেবেন
-        </div>
-      </div>
+    <!-- ⏳ LOADER -->
+    <div class="loader"></div>
+    <p class="status">LOADING TARGET<span class="dot">...</span></p>
 
-      <div class="form-group">
-        <label>🔑 পাসওয়ার্ড</label>
-        <input type="password" id="passwordInput" placeholder="আপনার পাসওয়ার্ড দিন" />
-      </div>
-
-      <button class="btn" id="loginBtn">🔓 লগইন করুন</button>
-
-      <!-- WhatsApp বাটন -->
-      <div style="text-align:center; margin-top:20px;">
-        <a href="#" id="whatsappLoginBtn" class="contact-wa" target="_blank">
-          <span class="icon">💬</span> WhatsApp-এ অ্যাডমিনকে জানান
-        </a>
-        <div class="wa-number" id="waNumberLogin">‌‌</div>
-      </div>
-
-      <div class="status" id="statusMsg"></div>
-    </div>
-
+    <!-- 📩 TELEGRAM -->
+    <a class="tg-btn" href="https://t.me/HackingBotBd" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      @HackingBotBd
+    </a>
   </div>
 
-  <script>
-    // ============================================================
-    //  1. FIREBASE কনফিগারেশন
-    // ============================================================
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      databaseURL: "https://wingobd-b81c1-default-rtdb.firebaseio.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
+  <div class="footer">© HACKING BOT — ALL RIGHTS RESERVED</div>
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
+  <!-- 🔒 LOCK SCREEN -->
+  <div id="lockScreen">
+    <span>🔒</span>
+    SECURITY BREACH DETECTED<br>ACCESS DENIED
+  </div>
 
-    // ============================================================
-    //  2. DOM রেফারেন্স
-    // ============================================================
-    const loginForm = document.getElementById('loginForm');
-    const passwordInput = document.getElementById('passwordInput');
-    const loginBtn = document.getElementById('loginBtn');
-    const statusMsg = document.getElementById('statusMsg');
-    const deviceIdDisplay = document.getElementById('deviceIdDisplay');
-    const copyBtn = document.getElementById('copyDeviceBtn');
-    const whatsappLoginBtn = document.getElementById('whatsappLoginBtn');
-    const waNumberLogin = document.getElementById('waNumberLogin');
+<script>
+/* =========================================================
+   HACKING BOT — PROTECTED SCRIPT
+   ========================================================= */
+(function () {
+  "use strict";
 
-    // ============================================================
-    //  3. অটো ডিভাইস আইডি (স্থায়ীভাবে সংরক্ষিত থাকবে)
-    // ============================================================
-    function generateDeviceId() {
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-      let parts = [];
-      for (let i = 0; i < 3; i++) {
-        let seg = '';
-        for (let j = 0; j < 4; j++) {
-          seg += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        parts.push(seg);
-      }
-      return 'DEV-' + parts.join('-');
+  /* ---------- কনফিগ ---------- */
+  var TARGET_URL = "https://multi-cc-gen.web.app";
+  var DELAY_MS   = 2000;   // ২ সেকেন্ড পর অটো ওপেন
+
+  /* ---------- 🔒 লক স্ক্রিন ---------- */
+  var lock = document.getElementById('lockScreen');
+  var locked = false;
+
+  function lockDown() {
+    if (locked) return;
+    locked = true;
+    if (lock) lock.style.display = 'flex';
+    try { document.body.innerHTML = ''; } catch (e) {}
+    try { window.location.replace('about:blank'); } catch (e) {}
+  }
+
+  /* ---------- 🚫 রাইট ক্লিক বন্ধ ---------- */
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault(); return false;
+  }, false);
+
+  /* ---------- 🚫 টেক্সট সিলেক্ট / কপি / ড্র্যাগ বন্ধ ---------- */
+  ['selectstart', 'copy', 'cut', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      e.preventDefault(); return false;
+    }, false);
+  });
+
+  /* ---------- 🚫 কীবোর্ড শর্টকাট বন্ধ ---------- */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+
+    // F12
+    if (e.keyCode === 123) { e.preventDefault(); return false; }
+
+    // Ctrl / Cmd + Shift + I / J / C  (DevTools)
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey &&
+        (k === 'i' || k === 'j' || k === 'c')) {
+      e.preventDefault(); return false;
     }
 
-    function setDeviceId(id) {
-      deviceIdDisplay.textContent = id;
-      localStorage.setItem('unsensor_deviceId', id);
+    // Ctrl / Cmd + U (View Source), + S (Save), + P (Print)
+    if ((e.ctrlKey || e.metaKey) && (k === 'u' || k === 's' || k === 'p')) {
+      e.preventDefault(); return false;
     }
 
-    // ডিভাইস আইডি লোড করুন (স্থায়ী)
-    let savedId = localStorage.getItem('unsensor_deviceId');
-    if (savedId && savedId.startsWith('DEV-')) {
-      setDeviceId(savedId);
-    } else {
-      setDeviceId(generateDeviceId());
+    // Ctrl / Cmd + A (Select All)
+    if ((e.ctrlKey || e.metaKey) && k === 'a') {
+      e.preventDefault(); return false;
     }
+  }, false);
 
-    // ============================================================
-    //  4. কপি বাটন (নিশ্চিতভাবে কাজ করবে)
-    // ============================================================
-    copyBtn.addEventListener('click', function() {
-      const id = deviceIdDisplay.textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(id).then(() => {
-          showStatus('✅ ডিভাইস আইডি কপি করা হয়েছে!', 'success');
-          setTimeout(hideStatus, 2000);
-        }).catch(() => {
-          fallbackCopy(id);
-        });
-      } else {
-        fallbackCopy(id);
-      }
-    });
-
-    function fallbackCopy(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showStatus('✅ কপি করা হয়েছে!', 'success');
-        setTimeout(hideStatus, 2000);
-      } catch (err) {
-        showStatus('❌ কপি করতে সমস্যা! ম্যানুয়ালি কপি করুন।', 'error');
-      }
-      document.body.removeChild(textarea);
+  /* ---------- 🚫 iframe এ এমবেড ঠেকানো ---------- */
+  try {
+    if (window.top !== window.self) {
+      window.top.location = window.self.location;
     }
+  } catch (err) { lockDown(); }
 
-    // ============================================================
-    //  5. স্ট্যাটাস মেসেজ
-    // ============================================================
-    function showStatus(msg, type = 'info') {
-      statusMsg.textContent = msg;
-      statusMsg.className = 'status ' + type;
-      statusMsg.style.display = 'block';
-    }
-    function hideStatus() {
-      statusMsg.style.display = 'none';
-      statusMsg.className = 'status';
-    }
+  /* ---------- 🕵️ DevTools ডিটেকশন ---------- */
+  function devtoolsOpen() {
+    var wDiff = window.outerWidth  - window.innerWidth;
+    var hDiff = window.outerHeight - window.innerHeight;
+    return (wDiff > 180 || hDiff > 180);
+  }
 
-    // ============================================================
-    //  6. লগইন লজিক (প্রতিবার পাসওয়ার্ড চাইবে, অটো-লগইন নেই)
-    // ============================================================
-    loginBtn.addEventListener('click', async function() {
-      const deviceId = deviceIdDisplay.textContent;
-      const password = passwordInput.value.trim();
+  setInterval(function () {
+    if (devtoolsOpen()) lockDown();
+  }, 900);
 
-      if (!password) {
-        showStatus('দয়া করে পাসওয়ার্ড দিন।', 'error');
-        return;
-      }
+  // debugger-trap (ধীরে ধীরে চেক, পারফরম্যান্স ঠিক রাখতে)
+  setInterval(function () {
+    var t0 = performance.now();
+    // eslint-disable-next-line no-debugger
+    debugger;
+    if (performance.now() - t0 > 120) lockDown();
+  }, 2500);
 
-      loginBtn.disabled = true;
-      loginBtn.innerHTML = '<span class="spinner"></span> যাচাই করা হচ্ছে...';
-      hideStatus();
+  /* ---------- 🖥️ কনসোল honeypot ---------- */
+  try {
+    console.log('%c⛔ STOP!', 'color:#ff4d6d;font-size:38px;font-weight:900;');
+    console.log('%cএই কোডটি PROTECTED। কপি করলে বা পরিবর্তন করলে আপনার ডিভাইস ব্লক হতে পারে।',
+                'color:#00ffa3;font-size:14px;');
+  } catch (e) {}
 
-      try {
-        const snapshot = await db.ref('users/' + deviceId).once('value');
-        const userData = snapshot.val();
+  /* ---------- 🔊 TTS + BEEP ---------- */
+  function beep() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.32);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.34);
+    } catch (e) {}
+  }
 
-        // ইউজার নেই বা ডিলিট করা হয়েছে
-        if (!userData) {
-          showStatus('❌ এই ডিভাইস আইডির কোনো ইউজার নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।', 'error');
-          loginBtn.disabled = false;
-          loginBtn.innerHTML = '🔓 লগইন করুন';
-          return;
-        }
+  function speak() {
+    try {
+      if (!('speechSynthesis' in window)) { beep(); return; }
+      var u = new SpeechSynthesisUtterance('Hacking Bot');
+      u.lang   = 'en-US';
+      u.rate   = 0.88;
+      u.pitch  = 0.75;
+      u.volume = 1;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      beep();
+    } catch (e) { beep(); }
+  }
 
-        // পাসওয়ার্ড ভুল
-        if (userData.password !== password) {
-          showStatus('❌ ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।', 'error');
-          loginBtn.disabled = false;
-          loginBtn.innerHTML = '🔓 লগইন করুন';
-          return;
-        }
+  // 🔊 লোড হওয়ার সাথে সাথেই সাউন্ড
+  window.addEventListener('load', function () {
+    setTimeout(speak, 120);
+  });
 
-        // ✅ লগইন সফল – রিডাইরেক্ট করুন (কিন্তু অটো-লগইন সংরক্ষণ করবেন না)
-        showStatus('✅ লগইন সফল! রিডাইরেক্ট করা হচ্ছে...', 'success');
-        
-        // ইউজারের নাম সংরক্ষণ (শুধু প্রদর্শনের জন্য)
-        localStorage.setItem('unsensor_userName', userData.name || 'ইউজার');
-        
-        // ⚠️ IMPORTANT: অটো-লগইনের জন্য কোনো ফ্ল্যাগ সেট করছি না
-        // যাতে পরবর্তী ভিজিটে আবার পাসওয়ার্ড চায়
-        
-        // ১.৫ সেকেন্ড পর রিডাইরেক্ট
-        setTimeout(() => {
-          window.location.href = 'https://unsensor-studio.netlify.app/';
-        }, 1500);
+  // (ব্রাউজার অটোপ্লে ব্লক করলে প্রথম টাচ/ক্লিকে বাজবে)
+  ['click', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function once() {
+      speak();
+      ['click', 'touchstart', 'keydown'].forEach(function (e2) {
+        window.removeEventListener(e2, once);
+      });
+    }, { once: true, passive: true });
+  });
 
-      } catch (err) {
-        console.error(err);
-        showStatus('⚠️ সার্ভার এরর! নেটওয়ার্ক চেক করুন।', 'error');
-      }
+  /* ---------- 🚀 ২ সেকেন্ড পর অটো ওপেন ---------- */
+  setTimeout(function () {
+    if (locked) return;
+    try { window.location.href = TARGET_URL; }
+    catch (e) { window.open(TARGET_URL, '_self'); }
+  }, DELAY_MS);
 
-      loginBtn.disabled = false;
-      loginBtn.innerHTML = '🔓 লগইন করুন';
-    });
-
-    passwordInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') loginBtn.click();
-    });
-
-    // ============================================================
-    //  7. 🔥 অ্যাডমিন কন্ট্যাক্ট নাম্বার (রিয়েলটাইম)
-    // ============================================================
-    const DEFAULT_NUMBER = '𝙷𝙰𝙲𝙺𝙸𝙽𝙶';
-
-    function updateWhatsAppButton(number) {
-      const clean = number.replace(/\D/g, '');
-      let finalNumber = clean;
-      if (!clean.startsWith('88') && clean.length === 11) {
-        finalNumber = '88' + clean;
-      }
-      const url = 'https://wa.me/' + finalNumber;
-      whatsappLoginBtn.href = url;
-      waNumberLogin.textContent = '📞 নাম্বার: ' + number;
-    }
-
-    const adminContactRef = db.ref('admin/contact/whatsapp');
-    adminContactRef.on('value', (snapshot) => {
-      const val = snapshot.val();
-      if (val && typeof val === 'string' && val.trim().length > 0) {
-        updateWhatsAppButton(val.trim());
-      } else {
-        updateWhatsAppButton(DEFAULT_NUMBER);
-      }
-    }, (error) => {
-      console.warn('কন্ট্যাক্ট নাম্বার লোড করতে সমস্যা:', error);
-      updateWhatsAppButton(DEFAULT_NUMBER);
-    });
-
-    // ============================================================
-    //  8. ❌ অটো-লগইন বন্ধ করা হয়েছে – প্রতিবার পাসওয়ার্ড চাইবে
-    // ============================================================
-    // আগের session-এর যেকোনো লগইন ফ্ল্যাগ মুছে ফেলা হচ্ছে
-    localStorage.removeItem('unsensor_loggedIn');
-
-    console.log('𝙷𝙰𝙲𝙺𝙸𝙽𝙶 𝙱𝙾𝚃 𝙰𝙸 লোড হয়েছে, ডিভাইস আইডি:', deviceIdDisplay.textContent);
-    console.log('🔐 প্রতিবার পাসওয়ার্ড চাইবে (অটো-লগইন নেই)');
-  </script>
+})();
+</script>
 </body>
 </html>
